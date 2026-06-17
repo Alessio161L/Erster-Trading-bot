@@ -11,13 +11,13 @@ from pydantic import BaseModel
 from PIL import Image
 from youtube_transcript_api import YouTubeTranscriptApi
 from yt_dlp import YoutubeDL
-from openai import OpenAI
+from groq import Groq
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-if not OPENAI_API_KEY:
-    raise RuntimeError("OPENAI_API_KEY fehlt.")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+if not GROQ_API_KEY:
+    raise RuntimeError("GROQ_API_KEY fehlt.")
 
-client = OpenAI(api_key=OPENAI_API_KEY)
+client = Groq(api_key=GROQ_API_KEY)
 app = FastAPI(title="Trading Strategy AI")
 
 DATA_DIR = "data"
@@ -113,7 +113,7 @@ JSON-Format:
 }}
 """
     response = client.chat.completions.create(
-        model="gpt-4.1",
+        model="llama3-8b-8192",
         temperature=0.2,
         response_format={"type": "json_object"},
         messages=[
@@ -220,7 +220,7 @@ Zusätzlicher Kontext vom Nutzer:
 """
 
     response = client.chat.completions.create(
-        model="gpt-4.1",
+        model="llama3-8b-8192",
         temperature=0.2,
         messages=[
             {
@@ -275,7 +275,7 @@ Antworte auf Deutsch und strukturiert mit:
 """
 
     response = client.chat.completions.create(
-        model="gpt-4.1",
+        model="llama3-8b-8192",
         temperature=0.2,
         messages=[
             {"role": "system", "content": "Du vergleichst Trading-Setups mit Strategieregeln."},
