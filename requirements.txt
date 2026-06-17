@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+python-multipart
+requests
+Pillow
+youtube-transcript-api
+yt-dlp
+openai
